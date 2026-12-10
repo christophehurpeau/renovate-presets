@@ -12,8 +12,8 @@ importers:
         specifier: 0.81.0
         version: 0.81.0
       pob-dependencies:
-        specifier: 28.10.0
-        version: 28.10.0
+        specifier: 29.0.0
+        version: 29.0.0
 
 packages:
 
@@ -155,8 +155,8 @@ packages:
       vite-plus:
         optional: true
 
-  pob-dependencies@28.10.0:
-    resolution: {integrity: sha512-wlchax+r8ZY09FXe3b3VIGueVtmDk8XNe2sRMbi59zF/KRIptYD5ip4qlKw6CAI6HgNUVyiORR1Ac8TlN+pLvw==}
+  pob-dependencies@29.0.0:
+    resolution: {integrity: sha512-2KsekoN4sm+l6wYBWYFovaHFsfE2EAQ4p8KwvnS5vj2F0dt1juzWS3oAVJuBsUd6uCNewe15MQbt8IHaRSi0tQ==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
 
   tinypool@2.2.0:
@@ -246,6 +246,6 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.81.0
       '@oxfmt/binding-win32-x64-msvc': 0.81.0
 
-  pob-dependencies@28.10.0: {}
+  pob-dependencies@29.0.0: {}
 
   tinypool@2.2.0: {}
