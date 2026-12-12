@@ -128,7 +128,6 @@
       "minimumReleaseAge": "0 days",
       "matchPackageNames": ["check-package-dependencies", "@pob/*", "pob-*"],
       "matchUpdateTypes": ["patch", "minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -150,20 +149,17 @@
         "vite"
       ],
       "matchUpdateTypes": ["patch", "minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["patch"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
       "minimumReleaseAge": "7 days",
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -194,7 +190,6 @@
       "groupName": "npm pin",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["pin"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -213,6 +208,13 @@
       "description": "type-fest 6 requires TypeScript 6 and exactOptionalPropertyTypes in consumers: held, decided on 2026-12-05. Revisit in June 2027: remove this rule then and reconsider the major.",
       "matchPackageNames": ["type-fest"],
       "allowedVersions": "<6"
+    },
+    {
+      "description": "reviewflow approves these on its own after checking the diff (devDependencies only, not tied to a dependency or peer dependency, verified Renovate commits); the others wait for christophehurpeau's approval",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "addLabels": [":white_check_mark: bot approval"]
     }
   ]
 }
