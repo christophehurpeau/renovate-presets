@@ -9,6 +9,6 @@
   },
   "devDependencies": {
     "oxfmt": "0.83.0",
-    "pob-dependencies": "29.4.0"
+    "pob-dependencies": "29.6.0"
   }
 }
