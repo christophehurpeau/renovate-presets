@@ -76,6 +76,7 @@
         "rollup",
         "tslib",
         "tsrs",
+        "varlock",
         "vite",
         "vitest"
       ]
@@ -243,6 +244,7 @@
         "playwright",
         "tsrs",
         "typedoc",
+        "varlock",
         "vite",
         "vitest"
       ],
@@ -268,6 +270,7 @@
         "playwright",
         "tsrs",
         "typedoc",
+        "varlock",
         "vite",
         "vitest"
       ],
