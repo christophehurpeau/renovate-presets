@@ -57,6 +57,7 @@
       "semanticCommitType": "feat"
     },
     {
+      "description": "Patch updates of dependencies pob knows are released as fixes",
       "matchDepTypes": ["dependencies", "peerDependencies"],
       "matchUpdateTypes": ["patch"],
       "semanticCommitType": "fix",
@@ -65,6 +66,7 @@
         "@pob/esbuild",
         "@pob/rollup-esbuild",
         "@pob/rollup-typescript",
+        "@typescript/native",
         "@vitest/coverage-v8",
         "@vscode/vsce",
         "alp-rollup-plugin-config",
@@ -215,6 +217,63 @@
       "description": "type-fest 6 requires TypeScript 6 and exactOptionalPropertyTypes in consumers: held, decided on 2026-12-05. Revisit in June 2027: remove this rule then and reconsider the major.",
       "matchPackageNames": ["type-fest"],
       "allowedVersions": "<6"
+    },
+    {
+      "description": "npm aliases written by pob: pob update overwrites them with the pob-dependencies version without comparing, so it would revert any Renovate update",
+      "matchDepTypes": ["devDependencies"],
+      "matchDepNames": ["@typescript/native", "typescript"],
+      "enabled": false
+    },
+    {
+      "description": "devDependencies written by pob: minor and major updates land with the @pob/root update, which runs pob update",
+      "matchDepTypes": ["devDependencies"],
+      "matchDepNames": [
+        "@playwright/test",
+        "@pob/esbuild",
+        "@pob/eslint-config",
+        "@pob/eslint-config-typescript-react",
+        "@pob/rollup-esbuild",
+        "@pob/rollup-typescript",
+        "@vitest/coverage-v8",
+        "@vscode/vsce",
+        "alp-rollup-plugin-config",
+        "eslint",
+        "ovsx",
+        "pinst",
+        "playwright",
+        "tsrs",
+        "typedoc",
+        "vite",
+        "vitest"
+      ],
+      "matchUpdateTypes": ["minor", "major"],
+      "enabled": false
+    },
+    {
+      "description": "devDependencies written by pob: patch updates do not wait for a pob release and are merged automatically",
+      "matchDepTypes": ["devDependencies"],
+      "matchDepNames": [
+        "@playwright/test",
+        "@pob/esbuild",
+        "@pob/eslint-config",
+        "@pob/eslint-config-typescript-react",
+        "@pob/rollup-esbuild",
+        "@pob/rollup-typescript",
+        "@vitest/coverage-v8",
+        "@vscode/vsce",
+        "alp-rollup-plugin-config",
+        "eslint",
+        "ovsx",
+        "pinst",
+        "playwright",
+        "tsrs",
+        "typedoc",
+        "vite",
+        "vitest"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "addLabels": [":white_check_mark: bot approval"],
+      "schedule": ["at any time"]
     }
   ]
 }
