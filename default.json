@@ -66,7 +66,6 @@
         "@pob/esbuild",
         "@pob/rollup-esbuild",
         "@pob/rollup-typescript",
-        "@typescript/native",
         "@vitest/coverage-v8",
         "@vscode/vsce",
         "alp-rollup-plugin-config",
@@ -222,7 +221,7 @@
     {
       "description": "npm aliases written by pob: pob update overwrites them with the pob-dependencies version without comparing, so it would revert any Renovate update",
       "matchDepTypes": ["devDependencies"],
-      "matchDepNames": ["@typescript/native", "typescript"],
+      "matchDepNames": ["typescript"],
       "enabled": false
     },
     {
