@@ -277,6 +277,11 @@
       "matchUpdateTypes": ["patch"],
       "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
+    },
+    {
+      "description": "Lock file maintenance has no release timestamp, so Renovate's minimumReleaseAge would hold it forever: the package manager's release age gate filters the versions it picks",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": null
     }
   ]
 }
