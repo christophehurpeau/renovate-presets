@@ -127,7 +127,7 @@
       "groupName": "alouette",
       "description": "alouette monorepo: alouette-editor declares exact peerDependencies on alouette and alouette-icons, so check-package-dependencies fails when one moves alone",
       "minimumReleaseAge": "0 days",
-      "matchPackageNames": ["alouette", "alouette-editor", "alouette-icons"]
+      "matchSourceUrls": ["https://github.com/christophehurpeau/alouette{/,}**"]
     },
     {
       "minimumReleaseAge": "0 days",
