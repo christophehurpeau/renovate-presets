@@ -278,6 +278,12 @@
       "schedule": ["at any time"]
     },
     {
+      "description": "engines.vscode is the oldest VS Code an extension supports, not a dependency to keep up to date: rangeStrategy bump would raise it at each VS Code release and drop users for no benefit. Raise it by hand when the extension uses a newer API.",
+      "matchDepTypes": ["engines"],
+      "matchDepNames": ["vscode"],
+      "enabled": false
+    },
+    {
       "description": "Lock file maintenance has no release timestamp, so Renovate's minimumReleaseAge would hold it forever: the package manager's release age gate filters the versions it picks",
       "matchUpdateTypes": ["lockFileMaintenance"],
       "minimumReleaseAge": null
