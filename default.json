@@ -132,7 +132,6 @@
       "minimumReleaseAge": "0 days",
       "matchPackageNames": ["check-package-dependencies", "@pob/*", "pob-*"],
       "matchUpdateTypes": ["patch", "minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -154,20 +153,17 @@
         "vite"
       ],
       "matchUpdateTypes": ["patch", "minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["patch"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
       "minimumReleaseAge": "7 days",
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["minor"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -251,7 +247,7 @@
       "enabled": false
     },
     {
-      "description": "devDependencies written by pob: patch updates do not wait for a pob release and are merged automatically",
+      "description": "devDependencies written by pob: patch updates do not wait for a pob release",
       "matchDepTypes": ["devDependencies"],
       "matchDepNames": [
         "@playwright/test",
@@ -274,7 +270,6 @@
         "vitest"
       ],
       "matchUpdateTypes": ["patch"],
-      "addLabels": [":white_check_mark: bot approval"],
       "schedule": ["at any time"]
     },
     {
@@ -286,7 +281,94 @@
     {
       "description": "Lock file maintenance has no release timestamp, so Renovate's minimumReleaseAge would hold it forever: the package manager's release age gate filters the versions it picks",
       "matchUpdateTypes": ["lockFileMaintenance"],
-      "minimumReleaseAge": null
+      "minimumReleaseAge": null,
+      "addLabels": [":white_check_mark: bot approval"]
+    },
+    {
+      "description": "Patch updates of devDependencies merge without review once CI passes, except the devDependencies that can change what is published or deployed (bundlers, transpilers, css, publishing tools; same list in security-alerts, auto-merged.ts): their release notes are read first",
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": [
+        "!rollup",
+        "!rollup-plugin-*",
+        "!@rollup/*",
+        "!rolldown",
+        "!@babel/*",
+        "!babel-*",
+        "!esbuild",
+        "!@swc/*",
+        "!typescript",
+        "!@typescript/*",
+        "!vite",
+        "!@vitejs/*",
+        "!webpack",
+        "!metro",
+        "!metro-*",
+        "!tailwindcss",
+        "!@tailwindcss/*",
+        "!postcss",
+        "!lightningcss",
+        "!tsup",
+        "!tsdown",
+        "!tsrs",
+        "!@pob/rollup*",
+        "!@pob/esbuild*",
+        "!pob-babel",
+        "!alp-rollup-plugin-config",
+        "!@vscode/vsce",
+        "!ovsx",
+        "!varlock"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "matchCurrentValue": "!/^[~^]?0\\.0\\./",
+      "addLabels": [":white_check_mark: bot approval"],
+      "schedule": ["at any time"]
+    },
+    {
+      "description": "Minor updates of devDependencies: same as the patch ones, except 0.x versions, whose minors are breaking",
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": [
+        "!rollup",
+        "!rollup-plugin-*",
+        "!@rollup/*",
+        "!rolldown",
+        "!@babel/*",
+        "!babel-*",
+        "!esbuild",
+        "!@swc/*",
+        "!typescript",
+        "!@typescript/*",
+        "!vite",
+        "!@vitejs/*",
+        "!webpack",
+        "!metro",
+        "!metro-*",
+        "!tailwindcss",
+        "!@tailwindcss/*",
+        "!postcss",
+        "!lightningcss",
+        "!tsup",
+        "!tsdown",
+        "!tsrs",
+        "!@pob/rollup*",
+        "!@pob/esbuild*",
+        "!pob-babel",
+        "!alp-rollup-plugin-config",
+        "!@vscode/vsce",
+        "!ovsx",
+        "!varlock"
+      ],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentValue": "!/^[~^]?0\\./",
+      "addLabels": [":white_check_mark: bot approval"],
+      "schedule": ["at any time"]
+    },
+    {
+      "description": "Minor and patch updates of GitHub actions merge without review once CI passes",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentValue": "!/^v?0\\./",
+      "addLabels": [":white_check_mark: bot approval"],
+      "schedule": ["at any time"]
     }
   ]
 }
