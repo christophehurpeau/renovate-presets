@@ -105,11 +105,10 @@ setRule({
 
 setRule({
   description:
-    "devDependencies written by pob: patch updates do not wait for a pob release and are merged automatically",
+    "devDependencies written by pob: patch updates do not wait for a pob release",
   matchDepTypes: ["devDependencies"],
   matchDepNames: notAliases,
   matchUpdateTypes: ["patch"],
-  addLabels: [":white_check_mark: bot approval"],
   schedule: ["at any time"],
 });
 
